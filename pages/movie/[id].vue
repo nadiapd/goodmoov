@@ -1,6 +1,7 @@
 <script setup>
 const route = useRoute();
 const router = useRouter();
+const runtimeConfig = useRuntimeConfig()
 const movieId = route.params.id;
 const movieSliderConfig = {
     itemsToShow: 5,
@@ -57,13 +58,36 @@ const { data: movie, pending, error } = await useAsyncData(
     }
 );
 
-// Menggabungkan array genre menjadi satu string
+const metaTitle = computed(() => movie.value?.title ? `${movie.value.title} - goodmoov` : 'goodmoov');
+
+const metaDescription = computed(() => 
+  movie.value?.overview 
+    ? movie.value.overview.substring(0, 155) + '...' 
+    : 'Discover your next favorite movie.'
+);
+
+const metaImage = computed(() => movie.value?.backdrop || 'https://gmvbynad.vercel.app/images/logo.png');
+
+const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
+
+useSeoMeta({
+  title: metaTitle,
+  description: metaDescription,
+  ogTitle: metaTitle,
+  ogDescription: metaDescription,
+  ogImage: metaImage,
+  ogUrl: metaUrl,
+  twitterTitle: metaTitle,
+  twitterDescription: metaDescription,
+  twitterImage: metaImage,
+  twitterCard: 'summary'
+});
+
 const genresList = computed(() => {
     if (!movie.value?.genres) return '';
     return movie.value.genres.map(g => g.name).join(', ');
 });
 
-// Mengubah menit (misal: 110) menjadi jam dan menit (1h 50m)
 const formattedRuntime = computed(() => {
     if (!movie.value?.runtime) return '';
     const hours = Math.floor(movie.value.runtime / 60);

@@ -1,6 +1,7 @@
 <script setup>
 const route = useRoute()
 const router = useRouter()
+const runtimeConfig = useRuntimeConfig()
 const page = ref(1)
 const totalPages = ref(1)
 const genreId = route.params.id
@@ -50,6 +51,28 @@ watchEffect(() => {
   if (moviesData.value?.movies) {
     movies.value = moviesData.value.movies
   }
+})
+
+const metaTitle = computed(() => {
+  return `${genreName} - goodmoov`
+})
+
+const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.';
+const metaImage = 'https://gmvbynad.vercel.app/images/image.png';
+
+const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
+
+useSeoMeta({
+  title: metaTitle.value,
+  description: metaDescription,
+  ogTitle: metaTitle.value,
+  ogDescription: metaDescription,
+  ogImage: metaImage,
+  ogUrl: metaUrl,
+  twitterTitle: metaTitle.value,
+  twitterDescription: metaDescription,
+  twitterImage: metaImage,
+  twitterCard: 'summary'
 })
 
 const loadMore = async () => {

@@ -1,4 +1,6 @@
 <script setup>
+const route = useRoute()
+const runtimeConfig = useRuntimeConfig()
 const trendingSliderConfig = {
   height: 200,
   itemsToShow: 3,
@@ -13,6 +15,25 @@ const movieSliderConfig = {
   mouseWheel: true,
   wrapAround: true,
 }
+
+const metaTitle = 'goodmoov';
+const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.';
+const metaImage = 'https://gmvbynad.vercel.app/images/image.png';
+
+const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
+
+useSeoMeta({
+  title: metaTitle,
+  description: metaDescription,
+  ogTitle: metaTitle,
+  ogDescription: metaDescription,
+  ogImage: metaImage,
+  ogUrl: metaUrl,
+  twitterTitle: metaTitle,
+  twitterDescription: metaDescription,
+  twitterImage: metaImage,
+  twitterCard: 'summary_large_image'
+});
 
 const {
   data: trendingMovies,
@@ -196,77 +217,3 @@ const {
     </section>
   </div>
 </template>
-
-
-<style>
-.carousel__pagination {
-  bottom: -24px;
-}
-
-.carousel__pagination-button {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border-radius: 50%;
-  background-color: #d1d5db;
-  border: 2px solid transparent;
-  transition: all 0.3s ease-in-out;
-}
-
-.carousel__pagination-button:not(.carousel__pagination-button--active):hover {
-  border-color: #8b5cf6;
-  background-color: #d1d5db;
-}
-
-.carousel__pagination-button--active {
-  width: 32px;
-  border-radius: 9999px;
-  background-color: #8b5cf6;
-  border-color: transparent;
-}
-
-.carousel__pagination-button--active:hover {
-  background-color: #8b5cf6;
-}
-
-.carousel__track {
-  transform-style: preserve-3d;
-}
-
-.carousel__slide--sliding {
-  transition:
-    opacity var(--carousel-transition),
-    transform var(--carousel-transition);
-}
-
-.carousel.is-dragging .carousel__slide {
-  transition:
-    opacity var(--carousel-transition),
-    transform var(--carousel-transition);
-}
-
-.carousel__slide {
-  opacity: var(--carousel-opacity-inactive);
-  transform: translateX(10px) rotateY(-12deg) scale(0.9);
-}
-
-.carousel__slide--prev {
-  opacity: var(--carousel-opacity-near);
-  transform: rotateY(-10deg) scale(0.85);
-}
-
-.carousel__slide--active {
-  opacity: var(--carousel-opacity-active);
-  transform: rotateY(0) scale(1);
-}
-
-.carousel__slide--next {
-  opacity: var(--carousel-opacity-near);
-  transform: rotateY(10deg) scale(0.85);
-}
-
-.carousel__slide--next~.carousel__slide {
-  opacity: var(--carousel-opacity-inactive);
-  transform: translateX(-10px) rotateY(12deg) scale(0.9);
-}
-</style>
