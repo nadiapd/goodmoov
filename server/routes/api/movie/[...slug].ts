@@ -1,12 +1,12 @@
 export default defineEventHandler(async (event) => {
-  const path = event.context.params?.slug;
+  const path = event.context.params?.slug
 
   if (!path) {
     throw createError({
       statusCode: 400,
       statusMessage: 'No movie path specified.'
-    });
+    })
   }
   
-  return useTmdbFetch(event, `movie/${path}`);
-});
+  return useTmdbFetch(event, `movie/${path}`)
+})

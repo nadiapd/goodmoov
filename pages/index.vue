@@ -1,26 +1,12 @@
 <script setup>
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const trendingSliderConfig = {
-  height: 200,
-  itemsToShow: 3,
-  gap: 3,
-  mouseWheel: true,
-  wrapAround: true,
-}
 
-const movieSliderConfig = {
-  itemsToShow: 5,
-  gap: 10,
-  mouseWheel: true,
-  wrapAround: true,
-}
+const metaTitle = 'goodmoov'
+const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.'
+const metaImage = 'https://gmvbynad.vercel.app/images/image.png'
 
-const metaTitle = 'goodmoov';
-const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.';
-const metaImage = 'https://gmvbynad.vercel.app/images/image.png';
-
-const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
+const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath)
 
 useSeoMeta({
   title: metaTitle,
@@ -33,7 +19,7 @@ useSeoMeta({
   twitterDescription: metaDescription,
   twitterImage: metaImage,
   twitterCard: 'summary_large_image'
-});
+})
 
 const {
   data: trendingMovies,
@@ -44,7 +30,7 @@ const {
   key: 'trending-movies',
   transform: (data) => {
     if (!data || !data.results) {
-      return [];
+      return []
     }
     return data.results.slice(0, 5).map(movie => ({
       id: movie.id,
@@ -55,9 +41,9 @@ const {
       backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
       release_date: movie.release_date,
       year: new Date(movie.release_date).getFullYear()
-    }));
+    }))
   }
-});
+})
 
 const {
   data: genres,
@@ -65,7 +51,7 @@ const {
   error: genresError
 } = await useCustomFetch('/api/genre/movie/list', {
   key: 'genres'
-});
+})
 
 const {
   data: popularMovies,
@@ -76,7 +62,7 @@ const {
   key: 'popular-movies',
   transform: (data) => {
     if (!data || !data.results) {
-      return [];
+      return []
     }
     return data.results.map(movie => ({
       id: movie.id,
@@ -86,9 +72,9 @@ const {
       backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
       release_date: movie.release_date,
       year: new Date(movie.release_date).getFullYear()
-    }));
+    }))
   }
-});
+})
 
 const {
   data: latestMovies,
@@ -99,7 +85,7 @@ const {
   key: 'latest-movies',
   transform: (data) => {
     if (!data || !data.results) {
-      return [];
+      return []
     }
     return data.results.map(movie => ({
       id: movie.id,
@@ -109,9 +95,9 @@ const {
       backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
       release_date: movie.release_date,
       year: new Date(movie.release_date).getFullYear()
-    }));
+    }))
   }
-});
+})
 </script>
 
 <template>
@@ -123,16 +109,19 @@ const {
       <div v-else-if="trendingError">
         Gagal memuat trending.
       </div>
-      <Carousel v-else :items="trendingMovies" :peekRatio="0.1">
+      <Carousel v-else :items="trendingMovies" :peek-ratio="0.1">
         <template #default="{ item, isActive }">
-          <div :class="['relative w-full h-80 bg-gray-800 rounded-lg shadow-xl overflow-hidden',
-            'transition-transform duration-300 ease-in-out',
-            isActive ? 'scale-100' : 'scale-90 opacity-70']">
-            <img :src="item.backdrop" :alt="item.title"
-              class="absolute z-0 w-full h-full object-cover object-center brightness-[0.3] rounded-lg" />
+          <div
+            :class="['relative w-full h-80 bg-gray-800 rounded-lg shadow-xl overflow-hidden',
+                     'transition-transform duration-300 ease-in-out',
+                     isActive ? 'scale-100' : 'scale-90 opacity-70']">
+            <img
+              :src="item.backdrop" :alt="item.title"
+              class="absolute z-0 w-full h-full object-cover object-center brightness-[0.3] rounded-lg" >
             <div class="absolute inset-0 flex gap-4 items-end p-6 rounded-lg">
-              <img :src="item.poster" :alt="item.title"
-                class="hidden md:block h-full w-auto object-cover object-center group-hover:brightness-[0.75] drop-shadow-md rounded" />
+              <img
+                :src="item.poster" :alt="item.title"
+                class="hidden md:block h-full w-auto object-cover object-center group-hover:brightness-[0.75] drop-shadow-md rounded" >
               <div>
                 <h3 class="text-white text-2xl font-bold mb-1">{{ item.title }}</h3>
                 <p class="text-gray-300 text-sm">{{ item.year }} - Rating: {{ item.rating }}</p>
@@ -151,7 +140,8 @@ const {
       </div>
       <ul v-else class="flex flex-row items-center overflow-x-auto gap-4">
         <li v-for="item in genres.genres" :key="item.id">
-          <NuxtLink :to="{ path: `/genre/${item.id}`, query: { name: item.name } }"
+          <NuxtLink
+            :to="{ path: `/genre/${item.id}`, query: { name: item.name } }"
             class="mb-4 flex justify-end items-end pl-8 pr-2 pt-4 pb-2 h-[48px] bg-[#543B85] text-white cursor-pointer rounded text-sm whitespace-nowrap hover:bg-primary">
             {{ item.name }}</NuxtLink>
         </li>
@@ -172,8 +162,9 @@ const {
         <template #default="{ item }">
           <NuxtLink :to="`/movie/${item.id}`" class="flex flex-col w-[160px] gap-2 text-white group cursor-pointer">
             <div class="relative">
-              <img :src="item.poster" :alt="item.title"
-                class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" />
+              <img
+                :src="item.poster" :alt="item.title"
+                class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" >
               <div class="flex items-center absolute bottom-0 right-0 bg-black/50 text-xs px-2.5 py-1">
                 {{ item.rating }}
               </div>
@@ -201,8 +192,9 @@ const {
         <template #default="{ item }">
           <NuxtLink :to="`/movie/${item.id}`" class="flex flex-col w-[160px] gap-2 text-white group cursor-pointer">
             <div class="relative">
-              <img :src="item.poster" :alt="item.title"
-                class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" />
+              <img
+                :src="item.poster" :alt="item.title"
+                class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" >
               <div class="flex items-center absolute bottom-0 right-0 bg-black/50 text-xs px-2.5 py-1">
                 {{ item.rating }}
               </div>

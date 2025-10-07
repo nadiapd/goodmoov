@@ -57,10 +57,10 @@ const metaTitle = computed(() => {
   return `${genreName} - goodmoov`
 })
 
-const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.';
-const metaImage = 'https://gmvbynad.vercel.app/images/image.png';
+const metaDescription = 'Discover and explore thousands of the latest movies and TV series from various genres. Get the best movie recommendations only at goodmoov.'
+const metaImage = 'https://gmvbynad.vercel.app/images/image.png'
 
-const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
+const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath)
 
 useSeoMeta({
   title: metaTitle.value,
@@ -119,8 +119,8 @@ const goBack = () => {
   <div class="flex flex-col gap-6 text-white">
     <div class="flex flex-row justify-between items-center">
       <button
-        @click="goBack"
-        class="flex items-center justify-center w-10 h-10 p-2 cursor-pointer text-white hover:text-primary/50 hover:brightness-75 hover:drop-shadow-md">
+        class="flex items-center justify-center w-10 h-10 p-2 cursor-pointer text-white hover:text-primary/50 hover:brightness-75 hover:drop-shadow-md"
+        @click="goBack">
         <icon-back class="w-full h-full" />
       </button>
       <div class="flex flex-col items-end text-right gap-1">
@@ -130,8 +130,8 @@ const goBack = () => {
     </div>
 
     <div v-if="pending && movies.length === 0" class="flex items-center animate-pulse opacity-0">
-        Loading...
-      </div>
+      Loading...
+    </div>
     <div v-else-if="error">
       Gagal memuat film.
     </div>
@@ -149,7 +149,7 @@ const goBack = () => {
           <img
             :src="movie.poster"
             :alt="movie.title"
-            class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" />
+            class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" >
           <div
             class="flex items-center absolute bottom-0 right-0 bg-black/50 text-xs px-2.5 py-1">
             {{ movie.rating }}
@@ -165,9 +165,9 @@ const goBack = () => {
     <div class="flex w-full justify-center">
       <button
         v-if="hasMorePages && !pending"
-        @click="loadMore"
         :disabled="isLoadingMore"
-        class="text-center w-fit px-6 py-2 rounded bg-primary text-white hover:bg-primary/50 disabled:bg-gray-500 disabled:cursor-not-allowed">
+        class="text-center w-fit px-6 py-2 rounded bg-primary text-white hover:bg-primary/50 disabled:bg-gray-500 disabled:cursor-not-allowed"
+        @click="loadMore">
         {{ isLoadingMore ? 'Loading...' : 'Load More' }}
       </button>
     </div>

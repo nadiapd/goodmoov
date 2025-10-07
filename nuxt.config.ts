@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -22,8 +22,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [
-      tailwindcss(),
-    ],
+      tailwindcss()
+    ]
   },
   runtimeConfig: {
     API_KEY: process.env.API_KEY,
@@ -31,7 +31,7 @@ export default defineNuxtConfig({
     API_URL: process.env.API_URL,
     public: {
       SITE_URL: process.env.SITE_URL,
-      BASE_URL: process.env.BASE_URL,
+      BASE_URL: process.env.BASE_URL
     }
-  },
+  }
 })

@@ -10,14 +10,14 @@ export default defineEventHandler((event) => {
       return {
         statusCode: 403,
         statusMessage: 'Forbidden',
-        message: 'You do not have permission to access this resource directly.',
+        message: 'You do not have permission to access this resource directly.'
       }
     }
     
     throw createError({
       statusCode: 403,
       statusMessage: 'Forbidden',
-      message: 'You do not have permission to access this resource directly.',
+      message: 'You do not have permission to access this resource directly.'
     })
   }
 })
