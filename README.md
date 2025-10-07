@@ -1,10 +1,33 @@
-# Nuxt Minimal Starter
+# goodmoov: Movie Discovery App 🎬
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-## Setup
+## Live Demo
 
-Make sure to install dependencies:
+Aplikasi ini sudah di-deploy dan dapat diakses melalui link berikut:
+
+**[https://gmvbynad.vercel.app/](https://gmvbynad.vercel.app/)**
+
+---
+
+## Teknologi yang Digunakan
+
+Nuxt3, Vue3, Tailwind CSS, TMDB API
+
+
+---
+
+## Setup dan Penggunaan
+
+Berikut adalah langkah-langkah untuk menjalankan proyek ini di lingkungan lokal.
+
+### 1. Kebutuhan Awal
+
+-   [Node.js](https://nodejs.org/) (Versi 18.x atau lebih baru direkomendasikan)
+-   Clone repository ini ke mesin lokal.
+
+### 2. Install Dependencies
+
+Setelah clone, lanjutkan dengan instalasi dependencies. Pilih package manager yang akan digunakan:
 
 ```bash
 # npm
@@ -20,9 +43,20 @@ yarn install
 bun install
 ```
 
-## Development Server
+### 3. Setup Environment Variables
 
-Start the development server on `http://localhost:3000`:
+Proyek ini membutuhkan API key dari TMDB.
+
+1.  Salin file `.env-example` menjadi file baru bernama `.env`.
+2.  Buka file `.env` dan isi nilai `API_KEY` dengan API Read Access Token yang didapat dari TMDB.
+    ```env
+    # Ganti API_TOKEN dengan API Read Access Token dari TMDB
+    API_TOKEN="YOUR_API_ACCESS_TOKEN_HERE"
+    ```
+
+### 4. Menjalankan Development Server
+
+Setelah setup selesai, jalankan server pengembangan di `http://localhost:3000` dengan perintah:
 
 ```bash
 # npm
@@ -38,9 +72,9 @@ yarn dev
 bun run dev
 ```
 
-## Production
+### 5. Proses Build untuk Produksi
 
-Build the application for production:
+Untuk membangun aplikasi versi produksi, jalankan perintah:
 
 ```bash
 # npm
@@ -56,7 +90,7 @@ yarn build
 bun run build
 ```
 
-Locally preview production build:
+Setelah proses build selesai, preview versi produksi dapat dilihat secara lokal dengan perintah:
 
 ```bash
 # npm
@@ -71,5 +105,3 @@ yarn preview
 # bun
 bun run preview
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

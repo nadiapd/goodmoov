@@ -117,8 +117,8 @@ const {
 <template>
   <div class="flex flex-col gap-6 text-white">
     <section class="flex flex-col gap-6">
-      <div v-if="isLoadingTrending" class="animate-pulse">
-        Loading trending...
+      <div v-if="isLoadingTrending" class="flex justify-center items-center min-h-[200px] md:min-h-[346px] animate-pulse opacity-0">
+        Loading...
       </div>
       <div v-else-if="trendingError">
         Gagal memuat trending.
@@ -143,8 +143,8 @@ const {
       </Carousel>
     </section>
     <section class="min-h-[48px] mt-3">
-      <div v-if="isLoadingGenres" class="animate-pulse">
-        Loading genre...
+      <div v-if="isLoadingGenres" class="flex justify-center items-center min-h-[64px] animate-pulse opacity-0">
+        ...
       </div>
       <div v-else-if="genresError">
         Gagal memuat genre.
@@ -162,8 +162,8 @@ const {
         <div class="bg-primary w-[40px] h-[2px]" />
         <h2>Popular</h2>
       </div>
-      <div v-if="isLoadingPopular">
-        Mencari film populer...
+      <div v-if="isLoadingPopular" class="flex justify-center items-center min-h-[275px] animate-pulse opacity-0">
+        Loading...
       </div>
       <div v-else-if="popularError">
         Gagal memuat film populer.
@@ -191,8 +191,8 @@ const {
         <div class="bg-primary w-[40px] h-[2px]" />
         <h2>Latest</h2>
       </div>
-      <div v-if="isLoadingLatest">
-        Mencari film terbaru... ⏳
+      <div v-if="isLoadingLatest" class="flex justify-center items-center min-h-[275px] animate-pulse opacity-0">
+        Loading...
       </div>
       <div v-else-if="latestMoviesError">
         Gagal memuat film terbaru.

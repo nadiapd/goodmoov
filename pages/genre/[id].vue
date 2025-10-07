@@ -129,9 +129,9 @@ const goBack = () => {
       </div>
     </div>
 
-    <div v-if="pending && movies.length === 0">
-      Mencari film... 🎬
-    </div>
+    <div v-if="pending && movies.length === 0" class="flex items-center animate-pulse opacity-0">
+        Loading...
+      </div>
     <div v-else-if="error">
       Gagal memuat film.
     </div>

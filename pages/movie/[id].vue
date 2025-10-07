@@ -60,10 +60,10 @@ const { data: movie, pending, error } = await useAsyncData(
 
 const metaTitle = computed(() => movie.value?.title ? `${movie.value.title} - goodmoov` : 'goodmoov');
 
-const metaDescription = computed(() => 
-  movie.value?.overview 
-    ? movie.value.overview.substring(0, 155) + '...' 
-    : 'Discover your next favorite movie.'
+const metaDescription = computed(() =>
+    movie.value?.overview
+        ? movie.value.overview.substring(0, 155) + '...'
+        : 'Discover your next favorite movie.'
 );
 
 const metaImage = computed(() => movie.value?.backdrop || 'https://gmvbynad.vercel.app/images/logo.png');
@@ -71,16 +71,16 @@ const metaImage = computed(() => movie.value?.backdrop || 'https://gmvbynad.verc
 const metaUrl = computed(() => runtimeConfig.public.SITE_URL + route.fullPath);
 
 useSeoMeta({
-  title: metaTitle,
-  description: metaDescription,
-  ogTitle: metaTitle,
-  ogDescription: metaDescription,
-  ogImage: metaImage,
-  ogUrl: metaUrl,
-  twitterTitle: metaTitle,
-  twitterDescription: metaDescription,
-  twitterImage: metaImage,
-  twitterCard: 'summary'
+    title: metaTitle,
+    description: metaDescription,
+    ogTitle: metaTitle,
+    ogDescription: metaDescription,
+    ogImage: metaImage,
+    ogUrl: metaUrl,
+    twitterTitle: metaTitle,
+    twitterDescription: metaDescription,
+    twitterImage: metaImage,
+    twitterCard: 'summary'
 });
 
 const genresList = computed(() => {
@@ -112,8 +112,8 @@ const goBack = () => {
                 <icon-back class="w-full h-full" />
             </button>
         </div>
-        <div v-if="pending">
-            Memuat detail film...
+        <div v-if="pending" class="flex items-center min-h-[200px] md:min-h-[346px] animate-pulse opacity-50">
+            Loading...
         </div>
         <div v-else-if="error">
             Gagal memuat detail film.
@@ -158,7 +158,7 @@ const goBack = () => {
             <section v-if="movie.recommendations && movie.recommendations.length > 0" class="flex flex-col gap-6">
                 <div class="flex flex-col gap-1">
                     <div class="bg-primary w-[40px] h-[2px]" />
-                    <h2 class="text-xl font-medium">Reccomended</h2>
+                    <h2 class="text-xl font-medium">Recommended</h2>
                 </div>
                 <Slider :items="movie.recommendations">
                     <template #default="{ item }">
