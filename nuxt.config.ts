@@ -5,7 +5,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
-  modules: ['vue3-carousel-nuxt'],
   vite: {
     plugins: [
       tailwindcss(),

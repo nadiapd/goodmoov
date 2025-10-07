@@ -1,28 +1,73 @@
 <script setup>
-const route = useRoute();
-const router = useRouter();
-const genreId = route.params.id;
-const genreName = route.query.name;
+const route = useRoute()
+const router = useRouter()
+const page = ref(1)
+const totalPages = ref(1)
+const genreId = route.params.id
+const genreName = route.query.name
+const isLoadingMore = ref(false)
+const movies = ref([])
 
 if (!genreId || isNaN(Number(genreId)) || !genreName) {
   throw showError({
     statusCode: 404,
     statusMessage: 'Genre Not Found'
-  });
+  })
 }
+
+const hasMorePages = computed(() => page.value < totalPages.value)
 
 const { data: moviesData, pending, error } = await useCustomFetch('/api/discover/movie', {
   query: {
     with_genres: genreId,
-    page: 1,
+    page: page.value,
     language: 'id-ID'
   },
-  key: 'movies-by-genre',
+  key: `movies-by-genre-${genreId}`,
   transform: (data) => {
     if (!data || !data.results) {
-      return [];
+      return { movies: [], total_pages: 1 }
     }
-    return data.results.map(movie => ({
+
+    totalPages.value = data.total_pages
+
+    return {
+      movies: data.results.map((movie) => ({
+        id: movie.id,
+        title: movie.title,
+        poster: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
+        rating: movie.vote_average.toFixed(1),
+        backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
+        release_date: movie.release_date,
+        year: new Date(movie.release_date).getFullYear()
+      })),
+      total_pages: data.total_pages
+    }
+  }
+})
+
+watchEffect(() => {
+  if (moviesData.value?.movies) {
+    movies.value = moviesData.value.movies
+  }
+})
+
+const loadMore = async () => {
+  if (isLoadingMore.value || !hasMorePages.value) return
+
+  isLoadingMore.value = true
+  page.value++
+
+  try {
+    const newData = await useDollarFetch('/api/discover/movie', {
+      params: {
+        with_genres: genreId,
+        page: page.value,
+        language: 'id-ID'
+      }
+    })
+
+    const newMovies = newData.results.map((movie) => ({
       id: movie.id,
       title: movie.title,
       poster: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
@@ -30,16 +75,21 @@ const { data: moviesData, pending, error } = await useCustomFetch('/api/discover
       backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
       release_date: movie.release_date,
       year: new Date(movie.release_date).getFullYear()
-    }));
+    }))
+
+    movies.value.push(...newMovies)
+  } catch (err) {
+    console.error('Gagal memuat lebih banyak film:', err)
+    page.value--
+  } finally {
+    isLoadingMore.value = false
   }
-});
+}
+
 const goBack = () => {
-  if (window.history.state.back) {
-    router.back();
-  } else {
-    router.push('/');
-  }
-};
+  if (window.history.state.back) router.back()
+  else router.push('/')
+}
 </script>
 
 <template>
@@ -56,22 +106,29 @@ const goBack = () => {
       </div>
     </div>
 
-    <div v-if="moviesData.length === 0 && pending">
+    <div v-if="pending && movies.length === 0">
       Mencari film... 🎬
     </div>
     <div v-else-if="error">
       Gagal memuat film.
     </div>
-    <div v-else-if="moviesData.length === 0">
+    <div v-else-if="movies.length === 0">
       <p>Tidak ada film yang ditemukan untuk genre ini.</p>
     </div>
+
     <div v-else class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-5">
-      <NuxtLink :to="`/movie/${movie.id}`" v-for="movie in moviesData" :key="movie.id"
+      <NuxtLink
+        v-for="movie in movies"
+        :key="movie.id"
+        :to="`/movie/${movie.id}`"
         class="flex flex-col w-full md:min-w-[160px] gap-2 text-white group cursor-pointer">
         <div class="relative">
-          <img :src="movie.poster" :alt="movie.title"
+          <img
+            :src="movie.poster"
+            :alt="movie.title"
             class="w-full h-[225px] object-cover object-center group-hover:brightness-[0.75]" />
-          <div class="flex items-center absolute bottom-0 right-0 bg-black/50 text-xs px-2.5 py-1">
+          <div
+            class="flex items-center absolute bottom-0 right-0 bg-black/50 text-xs px-2.5 py-1">
             {{ movie.rating }}
           </div>
         </div>
@@ -82,6 +139,14 @@ const goBack = () => {
       </NuxtLink>
     </div>
 
-      <div class="flex w-full justify-center"><button class="text-center w-fit px-6 py-2 rounded bg-primary text-white hover:bg-primary/50">Load More</button></div>
+    <div class="flex w-full justify-center">
+      <button
+        v-if="hasMorePages && !pending"
+        @click="loadMore"
+        :disabled="isLoadingMore"
+        class="text-center w-fit px-6 py-2 rounded bg-primary text-white hover:bg-primary/50 disabled:bg-gray-500 disabled:cursor-not-allowed">
+        {{ isLoadingMore ? 'Loading...' : 'Load More' }}
+      </button>
+    </div>
   </div>
 </template>

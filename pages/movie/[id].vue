@@ -72,19 +72,18 @@ const formattedRuntime = computed(() => {
 });
 
 const goBack = () => {
-  if (window.history.state.back) {
-    router.back();
-  } else {
-    router.push('/');
-  }
+    if (window.history.state.back) {
+        router.back();
+    } else {
+        router.push('/');
+    }
 };
 </script>
 
 <template>
     <div class="flex flex-col gap-6 text-white">
         <div class="flex flex-row justify-between items-center">
-            <button
-        @click="goBack"
+            <button @click="goBack"
                 class="flex items-center justify-center w-10 h-10 p-2 cursor-pointer text-white hover:text-primary/50 hover:brightness-75 hover:drop-shadow-md">
                 <icon-back class="w-full h-full" />
             </button>
@@ -121,22 +120,24 @@ const goBack = () => {
                     <div class="bg-primary w-[40px] h-[2px]" />
                     <h2 class="text-xl font-medium">Cast</h2>
                 </div>
-                <ul class="flex flex-row items-center w-full overflow-x-auto gap-4">
-                    <li v-for="actor in movie.cast" :key="actor.cast_id" class="flex-none items-start w-[150px]">
-                        <img class="w-full h-[180px] object-cover"
-                            :src="actor.profile_path ? `https://image.tmdb.org/t/p/w185${actor.profile_path}` : 'https://via.placeholder.com/185x278.png?text=No+Image'"
-                            :alt="actor.name">
-                        <span class="mt-2 text-center line-clamp-1 truncate mb-2">{{ actor.name }}</span>
-                    </li>
-                </ul>
+                <Slider :items="movie.cast">
+                    <template #default="{ item }">
+                        <div class="flex-none items-start w-[150px]">
+                            <img class="w-full h-[180px] object-cover"
+                                :src="item.profile_path ? `https://image.tmdb.org/t/p/w185${item.profile_path}` : 'https://via.placeholder.com/185x278.png?text=No+Image'"
+                                :alt="item.name">
+                            <span class="mt-2 text-center line-clamp-1 truncate mb-2">{{ item.name }}</span>
+                        </div>
+                    </template>
+                </Slider>
             </section>
             <section v-if="movie.recommendations && movie.recommendations.length > 0" class="flex flex-col gap-6">
                 <div class="flex flex-col gap-1">
                     <div class="bg-primary w-[40px] h-[2px]" />
                     <h2 class="text-xl font-medium">Reccomended</h2>
                 </div>
-                <Carousel v-bind="movieSliderConfig" :wrap-around="true">
-                    <Slide v-for="item in movie.recommendations" :key="item.id" class="!w-40">
+                <Slider :items="movie.recommendations">
+                    <template #default="{ item }">
                         <NuxtLink :to="`/movie/${item.id}`"
                             class="flex flex-col w-[160px] gap-2 text-white group cursor-pointer">
                             <div class="relative">
@@ -152,15 +153,9 @@ const goBack = () => {
                                 <p class="text-xs">{{ item.year }}</p>
                             </div>
                         </NuxtLink>
-                    </Slide>
-                    <template #addons>
-                        <Navigation />
                     </template>
-                </Carousel>
+                </Slider>
             </section>
-
         </div>
     </div>
 </template>
-
-<style scoped></style>
