@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
+  <div class=" bg-amber-50 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5">
   <div>
     <span class="inline-flex items-center justify-center rounded-md bg-indigo-500 p-2 shadow-lg">
       <p class="h-6 w-6 stroke-white">
