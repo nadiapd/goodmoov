@@ -6,7 +6,7 @@
             </div>
             <div class="grid grid-cols-2 justify-end">
                 <div class="flex flex-col justify-end gap-0.5 mb-1">
-                    <p class="text-xs sm:text-sm md:text-base text-muted">© 2025 goodmoov</p>
+                    <p class="text-xs sm:text-sm md:text-base text-muted">&copy; 2025 goodmoov</p>
                     <p class="text-xs sm:text-sm md:text-base text-muted">All right reserved</p>
                 </div>
                 <div>
