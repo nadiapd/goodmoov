@@ -1,5 +1,6 @@
 <script setup>
 const route = useRoute();
+const router = useRouter();
 const movieId = route.params.id;
 const movieSliderConfig = {
     itemsToShow: 5,
@@ -69,12 +70,21 @@ const formattedRuntime = computed(() => {
     const minutes = movie.value.runtime % 60;
     return `${hours}h ${minutes}m`;
 });
+
+const goBack = () => {
+  if (window.history.state.back) {
+    router.back();
+  } else {
+    router.push('/');
+  }
+};
 </script>
 
 <template>
     <div class="flex flex-col gap-6 text-white">
         <div class="flex flex-row justify-between items-center">
             <button
+        @click="goBack"
                 class="flex items-center justify-center w-10 h-10 p-2 cursor-pointer text-white hover:text-primary/50 hover:brightness-75 hover:drop-shadow-md">
                 <icon-back class="w-full h-full" />
             </button>
