@@ -16,5 +16,5 @@
 defineProps<{ error: { statusCode: number; message: string; statusMessage: string } }>()
 
 // optional: resetError clears error and goes back
-const handleError = () => clearError({ redirect: '/' })
+// const handleError = () => clearError({ redirect: '/' })
 </script>

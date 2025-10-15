@@ -20,6 +20,7 @@ export default defineNuxtConfig({
     baseURL: process.env.BASE_URL || '/'
   },
   css: ['~/assets/css/main.css'],
+  modules: ['@nuxt/eslint'],
   vite: {
     plugins: [
       tailwindcss()

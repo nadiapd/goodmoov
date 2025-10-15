@@ -101,8 +101,8 @@ const loadMore = async () => {
     }))
 
     movies.value.push(...newMovies)
-  } catch (err) {
-    console.error('Gagal memuat lebih banyak film:', err)
+  } catch {
+    // console.error('Gagal memuat lebih banyak film:', err)
     page.value--
   } finally {
     isLoadingMore.value = false

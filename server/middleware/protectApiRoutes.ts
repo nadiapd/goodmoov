@@ -1,4 +1,4 @@
-import { defineEventHandler, createError, setHeader, setResponseStatus } from 'h3'
+import { defineEventHandler, createError } from 'h3'
 
 export default defineEventHandler((event) => {
   const client = event.node.req.headers['x-nuxt-client']

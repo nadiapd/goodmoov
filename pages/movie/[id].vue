@@ -3,10 +3,6 @@ const route = useRoute()
 const router = useRouter()
 const runtimeConfig = useRuntimeConfig()
 const movieId = route.params.id
-const movieSliderConfig = {
-  itemsToShow: 5,
-  gap: 10
-}
 
 if (!movieId || isNaN(Number(movieId))) {
   throw showError(
